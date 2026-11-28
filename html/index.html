@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>rsg-moonshine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="hidden">
+    <div class="panel">
+        <header class="panel-header">
+            <span class="header-space"></span>
+            <div class="titles">
+                <h1 data-t="ui_title">Moonshine Still</h1>
+                <div class="subtitle" data-t="ui_subtitle">Copper Pot Distillery</div>
+            </div>
+            <button class="circle-btn" id="btn-close" data-t-title="ui_close" title="Close">&#10005;</button>
+        </header>
+
+        <!-- always visible status -->
+        <div class="status-card">
+            <div class="status-top">
+                <div class="still-art" id="still-art">
+                    <div class="flame"></div><div class="flame f2"></div><div class="flame f3"></div>
+                </div>
+                <div class="pill" id="status-pill">—</div>
+                <div class="kv"><span data-t="ui_queued">Batches queued</span><b id="queued">0</b></div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-head"><span data-t="ui_current_batch">Current batch</span><span id="batch-time">--:--</span></div>
+                    <div class="track"><div class="fill stat-warn" id="batch-fill" style="width:0%"></div></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-head"><span data-t="ui_fuel_left">Fuel remaining</span><span id="fuel-time">00:00</span></div>
+                    <div class="track"><div class="fill stat-good" id="fuel-fill" style="width:0%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="recipe" data-t="ui_recipe">Recipe</button>
+            <button class="tab" data-tab="fire" data-t="ui_firebox">Firebox</button>
+            <button class="tab" data-tab="tank" data-t="ui_tank">Output Tank</button>
+        </nav>
+
+        <div class="tab-body" id="tab-body">
+            <div class="tab-pane" data-pane="recipe">
+                <div id="recipe-picker">
+                    <div class="hint" data-t="ui_choose_recipe">Choose a mash recipe</div>
+                    <div id="recipe-list" class="list"></div>
+                </div>
+
+                <div id="recipe-active" class="hidden">
+                    <div class="row recipe-summary">
+                        <div class="badge-icon"><img id="ra-img" alt=""></div>
+                        <div class="row-main">
+                            <div class="row-title" id="ra-label"></div>
+                            <div class="row-desc" id="ra-desc"></div>
+                        </div>
+                        <button class="wood-btn muted small" id="btn-change" data-t="ui_change_recipe">Change Recipe</button>
+                    </div>
+                    <div class="divider"><span data-t="ui_hopper">Ingredient Hopper</span></div>
+                    <div id="hopper" class="list"></div>
+                </div>
+            </div>
+
+            <div class="tab-pane hidden" data-pane="fire">
+                <div id="fuel-list" class="list"></div>
+            </div>
+
+            <div class="tab-pane hidden" data-pane="tank">
+                <div class="row">
+                    <div class="badge-icon"><img id="out-img" alt=""></div>
+                    <div class="row-main">
+                        <div class="row-title" id="out-label">—</div>
+                        <div class="track big"><div class="fill stat-good" id="tank-fill" style="width:0%"></div></div>
+                        <div class="meta tank-meta">
+                            <span id="tank-text">0 / 0</span>
+                            <span><span data-t="ui_jugs">Empty jugs</span> <b id="jug-count">0</b></span>
+                        </div>
+                    </div>
+                </div>
+                <button class="wood-btn" id="btn-collect" data-t="ui_collect">Bottle &amp; Collect</button>
+            </div>
+        </div>
+
+        <footer class="actions">
+            <button class="wood-btn muted" id="btn-pickup" data-t="ui_pickup">Pack Up Still</button>
+        </footer>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
